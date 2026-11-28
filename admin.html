@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>پنل مدیریت</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f6f9;--card:#fff;--ink:#2b2d4a;--muted:#7a7f8c;--line:#e6e7ee;--red:#f0455a;--ok:#1f9d6b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#12151c;--card:#1b1f29;--ink:#eceef5;--muted:#9aa1b2;--line:#2b303c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Vazirmatn",Tahoma,sans-serif;line-height:1.7;padding-bottom:110px}
+.wrap{max-width:760px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+h1,h3{margin:0 0 8px}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:6px}
+input[type=checkbox]{width:auto;margin:0 0 0 6px}
+button,.b2{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:8px 14px;background:var(--red);color:#fff;font-weight:600}
+.b2{background:var(--bg);color:var(--ink);border:1px solid var(--line);display:inline-block;text-align:center}
+.wide{width:100%;margin-top:8px}.sm{padding:4px 10px;font-size:.85rem}
+.note{color:var(--muted);font-size:.88rem}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+#st{font-size:.88rem;color:var(--muted)}
+.rh{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.rh .t{font-weight:800;font-size:1.05rem;margin:0}
+.ab{display:flex;gap:4px;flex:none}
+.ab button{padding:6px 10px;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.ab button[data-a$=del]{color:var(--red)}
+.it{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line);align-items:flex-start}
+.th{flex:none;width:92px;text-align:center}
+.th img,.noimg{width:92px;height:92px;object-fit:cover;border-radius:12px;display:block;margin-bottom:6px;background:var(--bg)}
+.noimg{display:grid;place-items:center;color:var(--muted);font-size:.78rem;border:1px dashed var(--line)}
+.fs{flex:1;min-width:0}
+.ck{display:block;margin-top:8px;font-size:.9rem}
+.wk{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.wk div{position:relative}.wk img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
+.wk button{position:absolute;top:4px;left:4px;padding:2px 8px}
+.save{position:fixed;inset:auto 0 0;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line)}
+.save button{width:100%;max-width:760px;display:block;margin:0 auto;padding:12px;font-size:1.05rem}
+.err{color:var(--red)}.good{color:var(--ok)}
+@media (max-width:520px){.it{flex-wrap:wrap}.ab{width:100%;justify-content:flex-end}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section id="login" class="card">
+  <h1>پنل مدیریت</h1>
+  <p class="note">این صفحه برای همه باز است، ولی بدون توکن شخصی شما هیچ تغییری نمی‌تواند بدهد. اجازهٔ تغییر فقط با حساب گیت‌هاب شماست.</p>
+  <label>آدرس مخزن (repository)<input id="repo" dir="ltr" placeholder="username/repo" autocomplete="off"></label>
+  <label>شاخه (branch)<input id="br" dir="ltr" value="main" autocomplete="off"></label>
+  <label>توکن شخصی گیت‌هاب<input id="tok" type="password" dir="ltr" autocomplete="off" placeholder="github_pat_…"></label>
+  <label class="ck"><input id="rem" type="checkbox" checked>در این دستگاه نگه دار (فقط روی گوشی یا کامپیوتر شخصی خودتان)</label>
+  <button class="wide" id="go">ورود و بارگذاری</button>
+  <p class="note err" id="le"></p>
+</section>
+
+<div id="app" hidden>
+  <div class="bar"><h1>پنل مدیریت</h1><span id="st"></span><button class="b2 sm" id="out">خروج</button></div>
+  <div class="card"><label>تاریخ آخرین به‌روزرسانی قیمت‌ها<input id="pdt" placeholder="مثلاً ۱۴۰۵/۰۹/۰۴"></label></div>
+  <div id="rows"></div>
+  <button class="b2 wide" data-a="addrow">+ نوار جدید</button>
+  <div class="card" style="margin-top:12px"><h3>عکس‌های نمونه‌کار</h3><div id="wk" class="wk"></div>
+    <label class="b2 wide">+ افزودن عکس<input type="file" accept="image/*" multiple hidden data-a="workfile"></label></div>
+</div>
+</div>
+<div class="save" id="sv" hidden><button id="save">ذخیره تغییرات</button></div>
+
+<script>
+(function(){
+var cfg=null,data=null,sha=null,pend={},prev={},dirty=false,KEY="fh_admin_cfg";
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function b64(s){return btoa(unescape(encodeURIComponent(s)))}
+function unb64(s){return decodeURIComponent(escape(atob(s.replace(/\s/g,""))))}
+function num(v){var s=String(v||"").replace(/[۰-۹]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹".indexOf(d)}).replace(/[^0-9]/g,"");return s?parseInt(s,10):null}
+function uid(p){return p+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function status(t,c){var e=$("st");e.textContent=t||"";e.className=c||""}
+
+async function api(method,path,body){
+  var url="https://api.github.com/repos/"+cfg.repo+"/contents/"+path+(method=="GET"?"?ref="+encodeURIComponent(cfg.br):"");
+  var res=await fetch(url,{method:method,headers:{"Authorization":"Bearer "+cfg.tok,"Accept":"application/vnd.github+json"},body:body?JSON.stringify(body):undefined});
+  var j=null;try{j=await res.json()}catch(e){}
+  return {s:res.status,j:j};
+}
+function defaults(){return {priceDate:"",rows:["دزدگیرها","ریموت‌ها","ردیاب GPS","آژیرها","پمپ در"].map(function(t){return {title:t,items:[]}}),work:[]}}
+
+async function load(){
+  $("le").textContent="";
+  try{
+    var r=await api("GET","data.json");
+    if(r.s==200){data=JSON.parse(unb64(r.j.content));sha=r.j.sha}
+    else if(r.s==404){data=defaults();sha=null}
+    else if(r.s==401||r.s==403){throw new Error("توکن یا دسترسی درست نیست. توکن باید به همین مخزن دسترسی Contents: Read and write داشته باشد.")}
+    else throw new Error("خطا ("+r.s+"): آدرس مخزن یا شاخه را بررسی کنید.");
+  }catch(e){
+    $("le").textContent=(e instanceof TypeError)?"اتصال به GitHub برقرار نشد. اینترنت را بررسی کنید (ممکن است برای این صفحه VPN لازم باشد).":e.message;
+    return false;
+  }
+  data.rows=data.rows||[];data.work=data.work||[];
+  data.rows.forEach(function(r){r.items=r.items||[]});
+  $("login").hidden=true;$("app").hidden=false;$("sv").hidden=false;
+  $("pdt").value=data.priceDate||"";
+  render();status("");return true;
+}
+
+function thumb(p){
+  if(!p)return '<div class="noimg">بدون عکس</div>';
+  return '<img src="'+esc(prev[p]||(p+"?v="+Date.now()))+'" alt="" onerror="this.outerHTML=\'<div class=noimg>عکس پیدا نشد</div>\'">';
+}
+function at(r,i){return ' data-r="'+r+'"'+(i==null?'':' data-i="'+i+'"')}
+function render(){
+  var h="";
+  data.rows.forEach(function(r,ri){
+    h+='<div class="card"><div class="rh"><input class="t" data-f="title"'+at(ri)+' value="'+esc(r.title)+'" placeholder="نام نوار"><span class="ab"><button data-a="rup"'+at(ri)+'>▲</button><button data-a="rdn"'+at(ri)+'>▼</button><button data-a="rdel"'+at(ri)+'>✕</button></span></div>';
+    r.items.forEach(function(it,ii){
+      h+='<div class="it"><div class="th">'+thumb(it.img)+'<label class="b2 sm">عکس<input type="file" accept="image/*" hidden data-a="file"'+at(ri,ii)+'></label></div>'
+      +'<div class="fs"><input data-f="name"'+at(ri,ii)+' value="'+esc(it.name)+'" placeholder="نام محصول">'
+      +'<input data-f="en"'+at(ri,ii)+' dir="ltr" value="'+esc(it.en)+'" placeholder="نام انگلیسی (اختیاری)">'
+      +'<input data-f="price"'+at(ri,ii)+' inputmode="numeric" value="'+(it.price||"")+'" placeholder="قیمت به تومان (خالی = تماس بگیرید)">'
+      +'<textarea data-f="caption"'+at(ri,ii)+' rows="2" placeholder="کپشن زیر عکس">'+esc(it.caption)+'</textarea>'
+      +'<input data-f="badge"'+at(ri,ii)+' value="'+esc(it.badge)+'" placeholder="برچسب روی عکس (مثلاً جدید)">'
+      +'<label class="ck"><input type="checkbox" data-f="hot"'+at(ri,ii)+(it.hot?' checked':'')+'>نمایش در «منتخب فرهادی»</label></div>'
+      +'<span class="ab"><button data-a="iup"'+at(ri,ii)+'>▲</button><button data-a="idn"'+at(ri,ii)+'>▼</button><button data-a="idel"'+at(ri,ii)+'>✕</button></span></div>';
+    });
+    h+='<button class="b2 wide" data-a="additem"'+at(ri)+'>+ محصول به این نوار</button></div>';
+  });
+  $("rows").innerHTML=h||'<p class="note">هنوز نواری نیست.</p>';
+  $("wk").innerHTML=data.work.map(function(p,i){return '<div>'+thumb(p)+'<button data-a="wdel" data-i="'+i+'">✕</button></div>'}).join("");
+}
+function mv(a,i,d){var j=i+d;if(j<0||j>=a.length)return;var t=a[i];a[i]=a[j];a[j]=t}
+function touch(){dirty=true;status("تغییر ذخیره‌نشده","")}
+
+function compress(file){
+  return new Promise(function(res,rej){
+    var fr=new FileReader();
+    fr.onerror=rej;
+    fr.onload=function(){
+      var im=new Image();
+      im.onerror=rej;
+      im.onload=function(){
+        var m=1000,w=im.width,h=im.height,k=Math.min(1,m/Math.max(w,h));
+        var c=document.createElement("canvas");c.width=Math.round(w*k);c.height=Math.round(h*k);
+        c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+        res(c.toDataURL("image/jpeg",0.82));
+      };
+      im.src=fr.result;
+    };
+    fr.readAsDataURL(file);
+  });
+}
+async function addImage(file){
+  var d=await compress(file),p="img/"+uid("p-")+".jpg";
+  pend[p]=d.split(",")[1];prev[p]=d;return p;
+}
+
+document.addEventListener("input",function(e){
+  var t=e.target,f=t.getAttribute("data-f");
+  if(t.id=="pdt"){data.priceDate=t.value;touch();return}
+  if(!f||!data)return;
+  var r=data.rows[+t.getAttribute("data-r")],ii=t.getAttribute("data-i");
+  if(ii==null){r[f]=t.value}
+  else{var it=r.items[+ii];it[f]=(f=="price")?num(t.value):(f=="hot"?t.checked:t.value)}
+  touch();
+});
+document.addEventListener("change",async function(e){
+  var t=e.target,a=t.getAttribute("data-a");
+  if(a!="file"&&a!="workfile")return;
+  var files=[].slice.call(t.files||[]);if(!files.length)return;
+  try{
+    status("در حال آماده‌سازی عکس…","");
+    if(a=="file"){
+      var it=data.rows[+t.getAttribute("data-r")].items[+t.getAttribute("data-i")];
+      it.img=await addImage(files[0]);
+    }else{
+      for(var i=0;i<files.length;i++)data.work.push(await addImage(files[i]));
+    }
+    touch();render();
+  }catch(err){status("خواندن عکس ناموفق بود","err")}
+  t.value="";
+});
+document.addEventListener("click",function(e){
+  var t=e.target.closest("[data-a]");if(!t||!data)return;
+  var a=t.getAttribute("data-a"),r=+t.getAttribute("data-r"),i=+t.getAttribute("data-i");
+  if(a=="file"||a=="workfile")return;
+  if(a=="addrow")data.rows.push({title:"نوار جدید",items:[]});
+  else if(a=="rup")mv(data.rows,r,-1);
+  else if(a=="rdn")mv(data.rows,r,1);
+  else if(a=="rdel"){if(!confirm("این نوار با همهٔ محصولاتش حذف شود؟"))return;data.rows.splice(r,1)}
+  else if(a=="additem")data.rows[r].items.push({id:uid("i"),name:"",en:"",price:null,caption:"",badge:"",hot:false,img:""});
+  else if(a=="iup")mv(data.rows[r].items,i,-1);
+  else if(a=="idn")mv(data.rows[r].items,i,1);
+  else if(a=="idel"){if(!confirm("این محصول حذف شود؟"))return;data.rows[r].items.splice(i,1)}
+  else if(a=="wdel"){if(!confirm("این عکس حذف شود؟"))return;data.work.splice(i,1)}
+  else return;
+  touch();render();
+});
+
+async function save(){
+  var btn=$("save");btn.disabled=true;
+  try{
+    var used={};
+    data.rows.forEach(function(r){r.items.forEach(function(it){if(it.img)used[it.img]=1})});
+    data.work.forEach(function(p){used[p]=1});
+    var paths=Object.keys(pend).filter(function(p){return used[p]}),n=0;
+    for(var k=0;k<paths.length;k++){
+      status("آپلود عکس "+(k+1)+" از "+paths.length+"…","");
+      var r=await api("PUT",paths[k],{message:"add image",content:pend[paths[k]],branch:cfg.br});
+      if(r.s!=201&&r.s!=200)throw new Error("آپلود عکس ناموفق بود ("+r.s+")");
+      delete pend[paths[k]];
+    }
+    status("در حال ذخیره…","");
+    var body={message:"update catalog",content:b64(JSON.stringify(data,null,1)),branch:cfg.br};
+    if(sha)body.sha=sha;
+    var w=await api("PUT","data.json",body);
+    if(w.s==409||w.s==422)throw new Error("نسخهٔ سایت از جای دیگری عوض شده. صفحه را دوباره باز کنید.");
+    if(w.s!=200&&w.s!=201)throw new Error("ذخیره ناموفق بود ("+w.s+")");
+    sha=w.j.content.sha;dirty=false;
+    status("ذخیره شد. تا یکی دو دقیقه دیگر در سایت دیده می‌شود.","good");
+  }catch(e){
+    status((e instanceof TypeError)?"اتصال برقرار نشد":e.message,"err");
+  }
+  btn.disabled=false;
+}
+$("save").addEventListener("click",save);
+window.addEventListener("beforeunload",function(e){if(dirty){e.preventDefault();e.returnValue=""}});
+
+function store(c,keep){
+  try{localStorage.removeItem(KEY);sessionStorage.removeItem(KEY);(keep?localStorage:sessionStorage).setItem(KEY,JSON.stringify(c))}catch(e){}
+}
+$("go").addEventListener("click",async function(){
+  var repo=$("repo").value.trim().replace(/^https?:\/\/github\.com\//,"").replace(/\.git$/,"").replace(/\/$/,"");
+  var tok=$("tok").value.trim(),br=$("br").value.trim()||"main";
+  if(!/^[\w.-]+\/[\w.-]+$/.test(repo)){$("le").textContent="آدرس مخزن را به شکل username/repo بنویسید.";return}
+  if(!tok){$("le").textContent="توکن را وارد کنید.";return}
+  cfg={repo:repo,tok:tok,br:br};
+  $("go").disabled=true;$("le").textContent="در حال اتصال…";
+  var ok=await load();$("go").disabled=false;
+  if(ok){store(cfg,$("rem").checked);$("tok").value=""}else cfg=null;
+});
+$("out").addEventListener("click",function(){
+  if(dirty&&!confirm("تغییرات ذخیره‌نشده از بین می‌رود. خارج شوم؟"))return;
+  try{localStorage.removeItem(KEY);sessionStorage.removeItem(KEY)}catch(e){}
+  dirty=false;location.reload();
+});
+try{
+  var sv=localStorage.getItem(KEY)||sessionStorage.getItem(KEY);
+  if(sv){cfg=JSON.parse(sv);$("repo").value=cfg.repo;$("br").value=cfg.br;load().then(function(ok){if(!ok)cfg=null})}
+}catch(e){}
+})();
+</script>
+</body>
+</html>

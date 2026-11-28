@@ -1,0 +1,151 @@
+{
+ "priceDate": "۱۴۰۵/۰۹/۰۴",
+ "rows": [
+  {
+   "title": "دزدگیرها",
+   "items": [
+    {
+     "id": "i1",
+     "name": "دزدگیر اماکن سیم‌کارتی",
+     "en": "GSM alarm system",
+     "price": null,
+     "caption": "",
+     "badge": "",
+     "hot": true,
+     "img": ""
+    },
+    {
+     "id": "i2",
+     "name": "دزدگیر اماکن بی‌سیم",
+     "en": "Wireless alarm system",
+     "price": null,
+     "caption": "",
+     "badge": "",
+     "hot": false,
+     "img": ""
+    },
+    {
+     "id": "i3",
+     "name": "دزدگیر خودرو با ریموت",
+     "en": "Car alarm with remote",
+     "price": null,
+     "caption": "",
+     "badge": "",
+     "hot": true,
+     "img": ""
+    }
+   ]
+  },
+  {
+   "title": "ریموت‌ها",
+   "items": [
+    {
+     "id": "i4",
+     "name": "ریموت دزدگیر اماکن",
+     "en": "Alarm remote",
+     "price": null,
+     "caption": "",
+     "badge": "",
+     "hot": false,
+     "img": ""
+    },
+    {
+     "id": "i5",
+     "name": "ریموت دزدگیر خودرو",
+     "en": "Car alarm remote",
+     "price": null,
+     "caption": "",
+     "badge": "",
+     "hot": false,
+     "img": ""
+    },
+    {
+     "id": "i6",
+     "name": "کیپد کنترل",
+     "en": "Keypad",
+     "price": null,
+     "caption": "",
+     "badge": "",
+     "hot": false,
+     "img": ""
+    }
+   ]
+  },
+  {
+   "title": "ردیاب GPS",
+   "items": [
+    {
+     "id": "i7",
+     "name": "ردیاب GPS خودرو",
+     "en": "Car GPS tracker",
+     "price": null,
+     "caption": "",
+     "badge": "",
+     "hot": true,
+     "img": ""
+    },
+    {
+     "id": "i8",
+     "name": "ردیاب GPS شخصی",
+     "en": "Personal GPS tracker",
+     "price": null,
+     "caption": "",
+     "badge": "",
+     "hot": false,
+     "img": ""
+    }
+   ]
+  },
+  {
+   "title": "آژیرها",
+   "items": [
+    {
+     "id": "i9",
+     "name": "آژیر داخلی",
+     "en": "Indoor siren",
+     "price": null,
+     "caption": "",
+     "badge": "",
+     "hot": false,
+     "img": ""
+    },
+    {
+     "id": "i10",
+     "name": "آژیر خارجی با چراغ",
+     "en": "Outdoor siren with light",
+     "price": null,
+     "caption": "",
+     "badge": "",
+     "hot": false,
+     "img": ""
+    }
+   ]
+  },
+  {
+   "title": "پمپ در",
+   "items": [
+    {
+     "id": "i11",
+     "name": "پمپ در",
+     "en": "Door closer",
+     "price": null,
+     "caption": "",
+     "badge": "",
+     "hot": false,
+     "img": ""
+    },
+    {
+     "id": "i12",
+     "name": "لوازم جانبی پمپ در",
+     "en": "Door closer accessories",
+     "price": null,
+     "caption": "",
+     "badge": "",
+     "hot": false,
+     "img": ""
+    }
+   ]
+  }
+ ],
+ "work": []
+}
