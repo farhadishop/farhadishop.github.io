@@ -78,8 +78,8 @@ function uid(p){return p+Date.now().toString(36)+Math.random().toString(36).slic
 function status(t,c){var e=$("st");e.textContent=t||"";e.className=c||""}
 
 async function api(method,path,body){
-  var url="https://api.github.com/repos/"+cfg.repo+"/contents/"+path+(method=="GET"?"?ref="+encodeURIComponent(cfg.br):"");
-  var res=await fetch(url,{method:method,headers:{"Authorization":"Bearer "+cfg.tok,"Accept":"application/vnd.github+json"},body:body?JSON.stringify(body):undefined});
+  var url="https://api.github.com/repos/"+cfg.repo+"/contents/"+path+(method=="GET"?"?ref="+encodeURIComponent(cfg.br)+"&t="+Date.now():"");
+  var res=await fetch(url,{method:method,cache:"no-store",headers:{"Authorization":"Bearer "+cfg.tok,"Accept":"application/vnd.github+json"},body:body?JSON.stringify(body):undefined});
   var j=null;try{j=await res.json()}catch(e){}
   return {s:res.status,j:j};
 }
@@ -210,11 +210,16 @@ async function save(){
       delete pend[paths[k]];
     }
     status("در حال ذخیره…","");
+    var g=await api("GET","data.json");
+    if(g.s==200)sha=g.j.sha;
     var body={message:"update catalog",content:b64(JSON.stringify(data,null,1)),branch:cfg.br};
     if(sha)body.sha=sha;
     var w=await api("PUT","data.json",body);
-    if(w.s==409||w.s==422)throw new Error("نسخهٔ سایت از جای دیگری عوض شده. صفحه را دوباره باز کنید.");
-    if(w.s!=200&&w.s!=201)throw new Error("ذخیره ناموفق بود ("+w.s+")");
+    if(w.s==409||w.s==422){
+      g=await api("GET","data.json");
+      if(g.s==200){body.sha=g.j.sha;w=await api("PUT","data.json",body)}
+    }
+    if(w.s!=200&&w.s!=201)throw new Error("ذخیره ناموفق بود ("+w.s+")"+(w.j&&w.j.message?": "+w.j.message:""));
     sha=w.j.content.sha;dirty=false;
     status("ذخیره شد. تا یکی دو دقیقه دیگر در سایت دیده می‌شود.","good");
   }catch(e){
