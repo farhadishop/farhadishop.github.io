@@ -58,6 +58,11 @@ button,.b2{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:8px 1
 <div id="app" hidden>
   <div class="bar"><h1>پنل مدیریت</h1><span id="st"></span><button class="b2 sm" id="out">خروج</button></div>
   <div class="card"><label>تاریخ آخرین به‌روزرسانی قیمت‌ها<input id="pdt" placeholder="مثلاً ۱۴۰۵/۰۹/۰۴"></label></div>
+  <div class="card"><h3>نقشه و مسیریابی</h3>
+    <label>لینک اشتراک‌گذاری مغازه در «نشان»<input id="mn" dir="ltr" placeholder="https://nshn.ir/..."></label>
+    <label>عرض جغرافیایی (lat)<input id="mla" dir="ltr" inputmode="decimal" placeholder="مثلاً 35.7000"></label>
+    <label>طول جغرافیایی (lng)<input id="mlo" dir="ltr" inputmode="decimal" placeholder="مثلاً 51.3300"></label>
+    <p class="note">در برنامهٔ نشان روی مغازه بزنید، «اشتراک‌گذاری» و بعد «کپی لینک» را بزنید و اینجا بچسبانید. مختصات را از گوگل مپ هم می‌شود گرفت: روی نقطه نگه دارید تا دو عدد بالا بیاید.</p></div>
   <div id="rows"></div>
   <button class="b2 wide" data-a="addrow">+ نوار جدید</button>
   <div class="card" style="margin-top:12px"><h3>عکس‌های نمونه‌کار</h3><div id="wk" class="wk"></div>
@@ -101,6 +106,8 @@ async function load(){
   data.rows.forEach(function(r){r.items=r.items||[]});
   $("login").hidden=true;$("app").hidden=false;$("sv").hidden=false;
   $("pdt").value=data.priceDate||"";
+  data.map=data.map||{neshan:"",lat:"",lng:""};
+  $("mn").value=data.map.neshan||"";$("mla").value=data.map.lat||"";$("mlo").value=data.map.lng||"";
   render();status("");return true;
 }
 
@@ -157,6 +164,7 @@ async function addImage(file){
 document.addEventListener("input",function(e){
   var t=e.target,f=t.getAttribute("data-f");
   if(t.id=="pdt"){data.priceDate=t.value;touch();return}
+  if(t.id=="mn"||t.id=="mla"||t.id=="mlo"){data.map=data.map||{};data.map[{mn:"neshan",mla:"lat",mlo:"lng"}[t.id]]=t.value.trim();touch();return}
   if(!f||!data)return;
   var r=data.rows[+t.getAttribute("data-r")],ii=t.getAttribute("data-i");
   if(ii==null){r[f]=t.value}
