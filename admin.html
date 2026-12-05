@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>پنل مدیریت</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -133,6 +135,7 @@ function render(){
     h+='<button class="b2 wide" data-a="additem"'+at(ri)+'>+ محصول به این نوار</button></div>';
   });
   $("rows").innerHTML=h||'<p class="note">هنوز نواری نیست.</p>';
+  [].forEach.call(document.querySelectorAll("#rows input:not([type=checkbox]),#rows textarea"),function(e){e.setAttribute("autocomplete","off");e.setAttribute("autocorrect","off");e.setAttribute("autocapitalize","off");e.setAttribute("spellcheck","false")});
   $("wk").innerHTML=data.work.map(function(p,i){return '<div>'+thumb(p)+'<button data-a="wdel" data-i="'+i+'">✕</button></div>'}).join("");
 }
 function mv(a,i,d){var j=i+d;if(j<0||j>=a.length)return;var t=a[i];a[i]=a[j];a[j]=t}
