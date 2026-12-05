@@ -1,34 +1,191 @@
 {
-"priceDate":"۱۴۰۵/۰۹/۰۶",
-"rows":[
-{"title":"انواع دزدگیرها","items":[
-{"id":"i1","name":"ریموت طرح آزرا","en":"Azera remote","price":600000,"caption":"۶۰۰ هزار تا ۸۰۰ هزار تومان، بسته به فرکانس کاربردی","badge":"","hot":true,"img":"img/p-mx0hu8uhmqpw.jpg"},
-{"id":"i2","name":"دزدگیر اماکن بی‌سیم","en":"Wireless alarm system","price":null,"caption":"","badge":"","hot":false,"img":""},
-{"id":"i3","name":"دزدگیر خودرو با ریموت","en":"Car alarm with remote","price":null,"caption":"","badge":"","hot":false,"img":""}
-]},
-{"title":"ریموت‌ها","items":[
-{"id":"i4","name":"ریموت دزدگیر اماکن","en":"Alarm remote","price":null,"caption":"","badge":"","hot":false,"img":""},
-{"id":"i5","name":"ریموت دزدگیر خودرو","en":"Car alarm remote","price":null,"caption":"","badge":"","hot":false,"img":""},
-{"id":"i6","name":"کیپد کنترل","en":"Keypad","price":null,"caption":"","badge":"","hot":false,"img":""}
-]},
-{"title":"ردیاب GPS","items":[
-{"id":"i7","name":"ردیاب GPS خودرو","en":"Car GPS tracker","price":null,"caption":"","badge":"","hot":false,"img":""},
-{"id":"i8","name":"ردیاب GPS شخصی","en":"Personal GPS tracker","price":null,"caption":"","badge":"","hot":false,"img":""}
-]},
-{"title":"آژیرها","items":[
-{"id":"i9","name":"آژیر داخلی","en":"Indoor siren","price":null,"caption":"","badge":"","hot":false,"img":""},
-{"id":"i10","name":"آژیر خارجی با چراغ","en":"Outdoor siren with light","price":null,"caption":"","badge":"","hot":false,"img":""}
-]},
-{"title":"پمپ در","items":[
-{"id":"i11","name":"پمپ در","en":"Door closer","price":null,"caption":"","badge":"","hot":false,"img":""},
-{"id":"i12","name":"لوازم جانبی پمپ در","en":"Door closer accessories","price":null,"caption":"","badge":"","hot":false,"img":""}
-]},
-{"title":"سنسورها","items":[
-{"id":"i13","name":"سنسور حرکت (چشمی)","en":"Motion sensor","price":null,"caption":"","badge":"","hot":false,"img":""},
-{"id":"i14","name":"سنسور درب و پنجره","en":"Door and window sensor","price":null,"caption":"","badge":"","hot":false,"img":""},
-{"id":"i15","name":"سنسور شکست شیشه","en":"Glass-break sensor","price":null,"caption":"","badge":"","hot":false,"img":""}
-]}
-],
-"work":[],
-"map":{"neshan":"https://nshn.ir/Qbv8hl2x4tkq","lat":"","lng":""}
+ "priceDate": "۱۴۰۵/۰۹/۱۲",
+ "rows": [
+  {
+   "title": "انواع دزدگیرها",
+   "items": [
+    {
+     "id": "i1",
+     "name": "ریموت طرح آزرا",
+     "en": "Azera remote",
+     "price": 600000,
+     "caption": "۶۰۰ هزار تا ۸۰۰ هزار تومان، بسته به فرکانس کاربردی",
+     "badge": "",
+     "hot": true,
+     "img": "img/p-mx0hu8uhmqpw.jpg"
+    },
+    {
+     "id": "i2",
+     "name": "دزدگیر اماکن بی‌سیم",
+     "en": "Wireless alarm system",
+     "price": null,
+     "caption": "",
+     "badge": "",
+     "hot": false,
+     "img": ""
+    },
+    {
+     "id": "i3",
+     "name": "دزدگیر خودرو با ریموت",
+     "en": "Car alarm with remote",
+     "price": null,
+     "caption": "",
+     "badge": "",
+     "hot": false,
+     "img": ""
+    }
+   ]
+  },
+  {
+   "title": "ریموت‌ها",
+   "items": [
+    {
+     "id": "i4",
+     "name": "ریموت دزدگیر اماکن",
+     "en": "Alarm remote",
+     "price": null,
+     "caption": "",
+     "badge": "",
+     "hot": false,
+     "img": ""
+    },
+    {
+     "id": "i5",
+     "name": "ریموت دزدگیر خودرو",
+     "en": "Car alarm remote",
+     "price": null,
+     "caption": "",
+     "badge": "",
+     "hot": false,
+     "img": ""
+    },
+    {
+     "id": "i6",
+     "name": "کیپد کنترل",
+     "en": "Keypad",
+     "price": null,
+     "caption": "",
+     "badge": "",
+     "hot": false,
+     "img": ""
+    }
+   ]
+  },
+  {
+   "title": "ردیاب GPS",
+   "items": [
+    {
+     "id": "i7",
+     "name": "ردیاب GPS خودرو",
+     "en": "Car GPS tracker",
+     "price": null,
+     "caption": "",
+     "badge": "",
+     "hot": false,
+     "img": ""
+    },
+    {
+     "id": "i8",
+     "name": "ردیاب GPS شخصی",
+     "en": "Personal GPS tracker",
+     "price": null,
+     "caption": "",
+     "badge": "",
+     "hot": false,
+     "img": ""
+    }
+   ]
+  },
+  {
+   "title": "آژیرها",
+   "items": [
+    {
+     "id": "i9",
+     "name": "آژیر داخلی",
+     "en": "Indoor siren",
+     "price": null,
+     "caption": "",
+     "badge": "",
+     "hot": false,
+     "img": ""
+    },
+    {
+     "id": "i10",
+     "name": "آژیر خارجی با چراغ",
+     "en": "Outdoor siren with light",
+     "price": null,
+     "caption": "",
+     "badge": "",
+     "hot": false,
+     "img": ""
+    }
+   ]
+  },
+  {
+   "title": "پمپ در",
+   "items": [
+    {
+     "id": "i11",
+     "name": "پمپ در",
+     "en": "Door closer",
+     "price": null,
+     "caption": "",
+     "badge": "",
+     "hot": false,
+     "img": ""
+    },
+    {
+     "id": "i12",
+     "name": "لوازم جانبی پمپ در",
+     "en": "Door closer accessories",
+     "price": null,
+     "caption": "",
+     "badge": "",
+     "hot": false,
+     "img": ""
+    }
+   ]
+  },
+  {
+   "title": "سنسورها",
+   "items": [
+    {
+     "id": "i13",
+     "name": "سنسور حرکت (چشمی)",
+     "en": "Motion sensor",
+     "price": null,
+     "caption": "",
+     "badge": "",
+     "hot": false,
+     "img": ""
+    },
+    {
+     "id": "i14",
+     "name": "سنسور درب و پنجره",
+     "en": "Door and window sensor",
+     "price": null,
+     "caption": "",
+     "badge": "",
+     "hot": false,
+     "img": ""
+    },
+    {
+     "id": "i15",
+     "name": "سنسور شکست شیشه",
+     "en": "Glass-break sensor",
+     "price": null,
+     "caption": "",
+     "badge": "",
+     "hot": false,
+     "img": ""
+    }
+   ]
+  }
+ ],
+ "work": [],
+ "map": {
+  "neshan": "https://nshn.ir/Qbv8hl2x4tkq",
+  "lat": "",
+  "lng": ""
+ }
 }
