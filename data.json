@@ -6,10 +6,10 @@
    "items": [
     {
      "id": "i1",
-     "name": "ریموت",
-     "en": "GSM alarm system",
-     "price": null,
-     "caption": "",
+     "name": "ریموت طرح آزرا",
+     "en": "Azera remote",
+     "price": 600000,
+     "caption": " ۶۰۰ هزار تومن الی ۸۰۰ هزار تومن بستگی به فرکانس کاربردی",
      "badge": "",
      "hot": true,
      "img": "img/p-mx0hu8uhmqpw.jpg"
